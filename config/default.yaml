@@ -1,0 +1,38 @@
+# Robzerver Default Configuration
+# Override by creating robzerver.yaml in your working directory
+
+collectors:
+  system:
+    enabled: true
+    interval: 1.0  # seconds
+
+  ros2:
+    enabled: true
+    auto_discover: true
+    topics: []  # empty = auto-discover all
+    diagnostics_topic: /diagnostics
+
+blackbox:
+  enabled: true
+  buffer_duration: 60    # seconds to keep before trigger
+  post_duration: 60      # seconds to record after trigger
+  topics: []             # empty = record all subscribed topics
+  max_file_size_mb: 500
+  output_dir: ./robzerver_incidents
+
+rules: []
+# Example rules:
+# - name: cpu_overload
+#   condition: "system.cpu_percent > 90"
+#   action: trigger_blackbox
+#   severity: critical
+#
+# - name: lidar_dropout
+#   condition: "topic.frequency('/scan') < 8"
+#   action: trigger_blackbox
+#   severity: warning
+
+server:
+  host: 0.0.0.0
+  port: 8080
+  open_browser: true
